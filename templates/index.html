@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>All Meal Records</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+  <header class="ribbon">
+    <img src="{{ url_for('static', filename='media/logo.png') }}" alt="Logo" class="logo">
+    <h1 class="site-title">All Meal Records</h1>
+  </header>
+
+  <main>
+    <div class="container">
+      <!-- Raw Meal Entries -->
+      <h2>Raw Meal Entries</h2>
+      <a href="{{ url_for('add') }}" class="btn primary">+ Add Record</a>
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Student ID</th>
+            <th>Date</th>
+            <th>Meal</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+        {% for r in records %}
+          <tr>
+            <td>{{ r.student_id }}</td>
+            <td>{{ r.date.strftime('%Y-%m-%d') }}</td>
+            <td>{{ r.meal_type.title() }}</td>
+            <td>
+              <a href="{{ url_for('edit', id=r._id) }}" class="btn secondary">Edit</a>
+              <form action="{{ url_for('delete', id=r._id) }}" method="post" style="display:inline">
+                <button type="submit" class="btn danger" onclick="return confirm('Delete?')">Delete</button>
+              </form>
+            </td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+
+      <!-- Summary: Meals per Student per Day -->
+      <h2 style="margin-top:2rem;">Summary: Meals per Student per Day</h2>
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Student ID</th>
+            <th>Date</th>
+            <th>Total Meals</th>
+          </tr>
+        </thead>
+        <tbody>
+        {% for s in summary %}
+          <tr>
+            <td>{{ s._id.student_id }}</td>
+            <td>{{ s._id.date.strftime('%Y-%m-%d') }}</td>
+            <td>{{ s.count }}</td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+
+      <!-- New: Students per Meal Type per Day -->
+      <h2 style="margin-top:2rem;">Students per Meal Type per Day</h2>
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Meal Type</th>
+            <th># Students</th>
+          </tr>
+        </thead>
+        <tbody>
+        {% for sm in students_summary %}
+          <tr>
+            <td>{{ sm._id.date.strftime('%Y-%m-%d') }}</td>
+            <td>{{ sm._id.meal_type.title() }}</td>
+            <td>{{ sm.studentsCount }}</td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <footer class="footer">
+    &copy; 2025 Hostel Meals, NMIMS Hyderabad.
+  </footer>
+</body>
+</html>

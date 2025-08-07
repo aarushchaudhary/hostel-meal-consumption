@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>{{ action }} Meal Record</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <!-- white ribbon header -->
+  <header class="ribbon">
+    <img src="{{ url_for('static', filename='media/logo.png') }}" alt="Logo" class="logo">
+    <h1 class="site-title">{{ action }} Meal Record</h1>
+  </header>
+
+  <main>
+    <div class="container form-container">
+      <form method="post">
+        <label>
+          Student ID
+          <input type="text" name="student_id" required value="{{ record.student_id or '' }}">
+        </label>
+
+        <label>
+          Date
+          <input type="date" name="date" required value="{{ record.date or '' }}">
+        </label>
+
+        <label>
+          Meal Type
+          <select name="meal_type" required>
+            {% for m in ['breakfast','lunch','dinner'] %}
+            <option value="{{m}}" {% if record.meal_type==m %}selected{% endif %}>
+              {{ m.title() }}
+            </option>
+            {% endfor %}
+          </select>
+        </label>
+
+        <div class="form-actions">
+          <button type="submit" class="btn primary">{{ action }}</button>
+          <a href="{{ url_for('index') }}" class="btn secondary">Cancel</a>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <!-- sticky footer -->
+  <footer class="footer">
+    &copy; 2025 Hostel Meals, NMIMS Hyderabad.
+  </footer>
+</body>
+</html>
